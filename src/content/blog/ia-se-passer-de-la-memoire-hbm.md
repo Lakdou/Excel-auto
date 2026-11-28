@@ -4,6 +4,7 @@ description: "Nvidia et Kioxia transforment 144 SSD en mémoire pour GPU, Intel 
 pubDate: 2026-11-28T00:50:00Z
 updatedDate: 2026-11-28T03:50:00Z
 category: ia
+kind: actu
 icon: ram
 tags: ["IA", "Pénurie de RAM", "HBM"]
 ---

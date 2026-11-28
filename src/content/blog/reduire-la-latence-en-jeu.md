@@ -3,6 +3,7 @@ title: "Réduire la latence en jeu : les réglages qui font vraiment la différe
 description: "Input lag, ping, synchronisation verticale, mode jeu de la télé : les réglages simples pour des réactions plus vives, sur PC comme sur console."
 pubDate: 2026-11-27T23:12:00Z
 category: gaming
+kind: guide
 icon: gamepad
 tags: ["Gaming", "Réglages", "Guide"]
 ---

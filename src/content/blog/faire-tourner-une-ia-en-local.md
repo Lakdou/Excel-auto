@@ -3,6 +3,7 @@ title: "Faire tourner une IA sur son PC : de quoi a-t-on vraiment besoin ?"
 description: "Mémoire vidéo, quantification, outils comme Ollama ou LM Studio : le guide pour utiliser un modèle d'IA en local, sans abonnement et sans envoyer ses données."
 pubDate: 2026-11-27T23:10:00Z
 category: ia
+kind: guide
 icon: neural
 tags: ["IA", "LLM", "Guide"]
 ---

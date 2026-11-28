@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PostCard from "../components/PostCard.astro";
-import { CATEGORIES, CATEGORY_KEYS, SITE } from "../config";
+import { CATEGORIES, CATEGORY_KEYS, KINDS, SITE } from "../config";
 import { featuredPost, getPosts, url } from "../utils/posts";
 
 const posts = await getPosts();
@@ -9,12 +9,34 @@ const featured = featuredPost(posts);
 const others = posts.filter((p) => p !== featured);
 const side = others.slice(0, 3);
 const latest = others.slice(3, 9);
+const ticker = posts.slice(0, 10);
 const counts = Object.fromEntries(CATEGORY_KEYS.map((k) => [k, posts.filter((p) => p.data.category === k).length]));
 ---
 
 <BaseLayout>
   <div class="container">
     <h1 class="visually-hidden">{SITE.title} — {SITE.tagline}</h1>
+    {ticker.length > 0 && (
+      <section class="ticker" aria-label="Fil des dernières publications" style={`--duration: ${ticker.length * 7}s`}>
+        <span class="ticker__label" aria-hidden="true"><span class="ticker__pulse"></span>Le fil</span>
+        <div class="ticker__viewport">
+          <div class="ticker__track">
+            {[false, true].map((copy) => (
+              <ul class="ticker__list" aria-hidden={copy ? "true" : undefined}>
+                {ticker.map((post) => (
+                  <li style={`--cat: ${CATEGORIES[post.data.category].accent}`}>
+                    <a href={url(`/blog/${post.id}/`)} tabindex={copy ? -1 : undefined}>
+                      <span class={`kind kind--${post.data.kind}`}>{KINDS[post.data.kind].label}</span>
+                      {post.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
     {featured ? (
       <section class="home-top" aria-label="À la une">
         <PostCard post={featured} variant="featured" headingLevel="h2" />

@@ -3,6 +3,7 @@ title: "Terminal : les commandes de base pour débuter (Windows, macOS, Linux)"
 description: "Se déplacer dans les dossiers, créer, copier, déplacer et supprimer des fichiers, gagner du temps avec la touche Tab : les commandes essentielles du terminal, et leurs équivalents sous Windows."
 pubDate: 2026-11-28T11:50:00Z
 category: dev
+kind: guide
 icon: code
 tags: ["Terminal", "Guide", "Outils"]
 ---

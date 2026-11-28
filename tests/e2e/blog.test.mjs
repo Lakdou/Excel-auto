@@ -16,7 +16,7 @@ const POSTS = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith(".md")).map((f) 
   const fm = fs.readFileSync(new URL(f, BLOG_DIR), "utf8").split(/^---$/m)[1];
   return {
     slug: f.replace(/\.md$/, ""), title: field(fm, "title"), description: field(fm, "description"),
-    date: new Date(field(fm, "pubDate")), category: field(fm, "category"),
+    date: new Date(field(fm, "pubDate")), category: field(fm, "category"), kind: field(fm, "kind") || "guide",
     tags: JSON.parse(field(fm, "tags") || "[]"), featured: field(fm, "featured") === "true", draft: field(fm, "draft") === "true",
   };
 }).filter((p) => !p.draft).sort((a, b) => b.date - a.date);
@@ -24,6 +24,7 @@ const N = POSTS.length;
 const FEATURED = POSTS.find((p) => p.featured) ?? POSTS[0];
 const OTHERS = POSTS.filter((p) => p !== FEATURED);
 const byCategory = (c) => POSTS.filter((p) => p.category === c);
+const byKind = (k) => POSTS.filter((p) => p.kind === k);
 const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const matching = (q, cat = "") => POSTS.filter((p) => {
   const hay = norm(`${p.title} ${p.description} ${p.tags.join(" ")} ${p.category}`);
@@ -169,9 +170,8 @@ test("rubriques : navigation et page de rubrique", async () => {
   assert.deepEqual(await page.locator(".post-card h3").allTextContents(), byCategory("gaming").map((p) => p.title));
   await page.goto(BASE + "/categorie/dev/");
   assert.equal(await page.locator(".post-card").count(), byCategory("dev").length);
-  // Le lien de recherche de l'en-tête ouvre la liste avec le champ actif
-  await page.click("a[aria-label='Rechercher un article']");
-  await page.waitForURL(/\/blog\/#search$/);
+  // Sans la fenêtre de recherche (lien direct), la liste s'ouvre avec le champ de recherche actif
+  await page.goto(BASE + "/blog/#search");
   assert.equal(await page.evaluate(() => document.activeElement?.id), "search");
   assert.deepEqual(problems, []);
   await context.close();
@@ -243,6 +243,111 @@ test("articles gaming : liens internes entre articles et sources externes", asyn
   await page.click(".prose a >> text=guide pour monter son PC pendant la pénurie");
   await page.waitForURL(/\/blog\/monter-son-pc-gamer-pendant-la-penurie\/$/);
   assert.equal(await page.textContent("h1"), "Monter ou améliorer son PC gamer pendant la pénurie de RAM");
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test("accueil : bandeau défilant des dernières publications", async () => {
+  const { context, page, problems } = await open("/");
+  const ticker = page.locator(".ticker");
+  assert.equal(await ticker.count(), 1);
+  const lists = ticker.locator(".ticker__list");
+  assert.equal(await lists.count(), 2, "liste doublée pour un défilement continu");
+  const expected = POSTS.slice(0, 10).map((p) => p.title);
+  const titles = await lists.first().locator("a").evaluateAll((links) => links.map((a) => a.lastChild.textContent.trim()));
+  assert.deepEqual(titles, expected);
+  // La copie est ignorée par les lecteurs d'écran et le clavier
+  assert.equal(await lists.nth(1).getAttribute("aria-hidden"), "true");
+  assert.deepEqual([...new Set(await lists.nth(1).locator("a").evaluateAll((l) => l.map((a) => a.tabIndex)))], [-1]);
+  // Le défilement s'arrête au survol
+  assert.notEqual(await ticker.locator(".ticker__track").evaluate((el) => getComputedStyle(el).animationName), "none");
+  await ticker.hover();
+  assert.equal(await ticker.locator(".ticker__track").evaluate((el) => getComputedStyle(el).animationPlayState), "paused");
+  await lists.first().locator("a").first().click();
+  await page.waitForURL(new RegExp(`/blog/${POSTS[0].slug}/$`));
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test("accueil : sans animation si l'utilisateur la refuse", async () => {
+  const { context, page } = await open("/", { reducedMotion: "reduce" });
+  assert.equal(await page.locator(".ticker__track").evaluate((el) => getComputedStyle(el).animationName), "none");
+  assert.equal(await page.locator(".ticker__list[aria-hidden]").isVisible(), false);
+  await context.close();
+});
+
+test("types de contenu : badges Actu / Guide et filtre", async () => {
+  const { context, page, problems } = await open("/blog/");
+  assert.equal(await page.locator(".post-card .kind").count(), N, "chaque carte indique son type");
+  assert.equal(await page.locator(".post-card .kind--actu").count(), byKind("actu").length);
+  const visible = () => page.locator(".post-card:visible").count();
+  await page.click("[data-kind-filter=actu]");
+  assert.equal(await page.getAttribute("[data-kind-filter=actu]", "aria-pressed"), "true");
+  assert.equal(await visible(), byKind("actu").length);
+  // Combinable avec la rubrique
+  await page.click(".chip[data-filter=hardware]");
+  assert.equal(await visible(), POSTS.filter((p) => p.kind === "actu" && p.category === "hardware").length);
+  await page.click("[data-kind-filter=guide]");
+  assert.equal(await visible(), POSTS.filter((p) => p.kind === "guide" && p.category === "hardware").length);
+  await page.click(".chip[data-filter='']");
+  await page.click("[data-kind-filter='']");
+  assert.equal(await visible(), N);
+  // Sur la page d'un article
+  const actu = byKind("actu")[0];
+  await page.goto(BASE + `/blog/${actu.slug}/`);
+  assert.equal(await page.textContent(".post-hero .kind"), "Actu");
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test("article : barre de progression de lecture et retour en haut", async () => {
+  const { context, page, problems } = await open("/blog/automatiser-excel-avec-python/");
+  const progress = () => page.locator("[data-read-progress]").evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
+  assert.equal(await progress(), 0);
+  assert.equal(await page.locator("[data-to-top]").isVisible(), false);
+  await page.evaluate(() => { const p = document.querySelector(".prose"); window.scrollTo(0, p.offsetTop + p.offsetHeight / 2 - innerHeight / 2); });
+  await page.waitForFunction(() => document.querySelector("[data-read-progress]").style.transform !== "scaleX(0)");
+  const middle = await progress();
+  assert.ok(middle > 0.2 && middle < 0.8, `progression à mi-article : ${middle}`);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForFunction(() => document.querySelector("[data-read-progress]").style.transform === "scaleX(1)");
+  await page.locator("[data-to-top]").waitFor({ state: "visible" });
+  await page.click("[data-to-top]");
+  await page.waitForFunction(() => window.scrollY === 0);
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test("recherche Ctrl+K : depuis n'importe quelle page, au clavier", async () => {
+  const { context, page, problems } = await open("/categorie/gaming/");
+  const dialog = page.locator("[data-search-dialog]");
+  assert.equal(await dialog.isVisible(), false);
+  await page.keyboard.press("Control+k");
+  await dialog.waitFor({ state: "visible" });
+  assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute("data-search-input")), true);
+  // Sans saisie : les derniers articles
+  await page.waitForSelector("[data-search-results] li");
+  assert.equal(await page.textContent("[data-search-status]"), "Derniers articles");
+  assert.equal(await page.locator("[data-search-results] .search-dialog__title").first().textContent(), POSTS[0].title);
+  // Recherche insensible aux accents, navigation aux flèches, Entrée pour ouvrir
+  await page.fill("[data-search-input]", "penurie memoire");
+  const titles = await page.locator("[data-search-results] .search-dialog__title").allTextContents();
+  assert.ok(titles.length > 1 && titles.every((t) => /pénurie|mémoire/i.test(t + POSTS.find((p) => p.title === t)?.description)), titles.join(" | "));
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await page.getAttribute("[data-search-results] li >> nth=1", "aria-selected"), "true");
+  const target = POSTS.find((p) => p.title === titles[1]);
+  await page.keyboard.press("Enter");
+  await page.waitForURL(new RegExp(`/blog/${target.slug}/$`));
+  // Échap ferme ; la touche « / » et la loupe de l'en-tête rouvrent
+  await page.keyboard.press("/");
+  await dialog.waitFor({ state: "visible" });
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  await page.click("a[aria-label='Rechercher un article']");
+  await dialog.waitFor({ state: "visible" });
+  assert.ok(page.url().endsWith(`/blog/${target.slug}/`), "la loupe ouvre la recherche sans quitter la page");
+  await page.fill("[data-search-input]", "zzzzqx");
+  assert.equal(await page.textContent("[data-search-status]"), "Aucun article ne correspond.");
   assert.deepEqual(problems, []);
   await context.close();
 });

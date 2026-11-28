@@ -3,7 +3,7 @@ import Cover from "./Cover.astro";
 import CategoryBadge from "./CategoryBadge.astro";
 import type { Post } from "../utils/posts";
 import { formatDate, readingTime, url } from "../utils/posts";
-import { CATEGORIES } from "../config";
+import { CATEGORIES, KINDS } from "../config";
 
 interface Props {
   post: Post;
@@ -14,16 +14,19 @@ interface Props {
 const { post, variant = "grid", headingLevel = "h3" } = Astro.props;
 const Heading = headingLevel;
 const href = url(`/blog/${post.id}/`);
-const { title, description, pubDate, category, tags } = post.data;
+const { title, description, pubDate, category, tags, kind } = post.data;
 const search = `${title} ${description} ${tags.join(" ")} ${category}`.toLowerCase();
 ---
 
-<article class={`post-card post-card--${variant}`} style={`--cat: ${CATEGORIES[category].accent}`} data-search={search} data-category={category}>
+<article class={`post-card post-card--${variant}`} style={`--cat: ${CATEGORIES[category].accent}`} data-search={search} data-category={category} data-kind={kind}>
   <a class="post-card__media" href={href} tabindex="-1" aria-hidden="true">
     <Cover seed={post.id} category={category} icon={post.data.icon} class="cover" />
   </a>
   <div class="post-card__body">
-    <CategoryBadge category={category} />
+    <div class="card-labels">
+      <CategoryBadge category={category} />
+      <span class={`kind kind--${kind}`}>{KINDS[kind].label}</span>
+    </div>
     <Heading class="post-card__title"><a href={href}>{title}</a></Heading>
     {variant !== "compact" && <p class="post-card__excerpt">{description}</p>}
     <div class="meta">

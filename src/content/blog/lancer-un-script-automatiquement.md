@@ -3,6 +3,7 @@ title: "Lancer un script automatiquement à heure fixe : cron et le Planificateu
 description: "Exécuter un script chaque matin ou chaque lundi sans y penser : la marche à suivre sous Linux, macOS et Windows, avec les pièges à éviter."
 pubDate: 2026-11-27T23:14:00Z
 category: dev
+kind: guide
 icon: rocket
 tags: ["Automatisation", "Python", "Guide"]
 ---

@@ -3,6 +3,7 @@ title: "Mémoire : les SSD devraient baisser en 2027, la RAM reste chère jusqu'
 description: "TrendForce prévoit la fin de la hausse pour la mémoire flash des SSD dès début 2027, mais une RAM encore sous tension. Ce que disent les chiffres et ce que ça change pour vos achats."
 pubDate: 2026-11-28T03:50:00Z
 category: hardware
+kind: actu
 icon: ram
 tags: ["Pénurie de RAM", "SSD", "Hardware"]
 ---

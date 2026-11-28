@@ -3,6 +3,7 @@ title: "OpenAI contre-attaque et accuse Apple de vol de secrets industriels"
 description: "Poursuivie par Apple, OpenAI dépose à son tour plainte : l'entreprise accuse Apple d'avoir obtenu les plans de son futur appareil et de faire pression sur ses fournisseurs. Le point sur un bras de fer autour du matériel dopé à l'IA."
 pubDate: 2026-11-28T10:50:00Z
 category: ia
+kind: actu
 icon: neural
 tags: ["IA", "OpenAI", "Apple"]
 ---

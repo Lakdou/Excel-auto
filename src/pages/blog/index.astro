@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostCard from "../../components/PostCard.astro";
-import { CATEGORIES, CATEGORY_KEYS } from "../../config";
+import { CATEGORIES, CATEGORY_KEYS, KINDS, KIND_KEYS } from "../../config";
 import { getPosts } from "../../utils/posts";
 
 const posts = await getPosts();
@@ -22,6 +22,14 @@ const posts = await getPosts();
           </button>
         ))}
       </div>
+      <div class="filters filters--kind" role="group" aria-label="Filtrer par type de contenu">
+        <button type="button" class="chip chip--kind" data-kind-filter="" aria-pressed="true">Actus et guides</button>
+        {KIND_KEYS.map((key) => (
+          <button type="button" class="chip chip--kind" data-kind-filter={key} aria-pressed="false">
+            {KINDS[key].plural} ({posts.filter((p) => p.data.kind === key).length})
+          </button>
+        ))}
+      </div>
     </header>
 
     <div class="card-grid" id="results">{posts.map((post) => <PostCard post={post} />)}</div>
@@ -34,15 +42,18 @@ const posts = await getPosts();
   const input = document.querySelector<HTMLInputElement>("#search");
   const empty = document.querySelector<HTMLElement>("#no-result");
   const chips = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+  const kindChips = [...document.querySelectorAll<HTMLButtonElement>("[data-kind-filter]")];
   const normalize = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   let category = "";
+  let kind = "";
 
   function apply() {
     const terms = normalize(input?.value ?? "").split(/\s+/).filter(Boolean);
     let visible = 0;
     document.querySelectorAll<HTMLElement>("#results .post-card").forEach((card) => {
       const haystack = normalize(card.dataset.search ?? "");
-      const match = terms.every((t) => haystack.includes(t)) && (!category || card.dataset.category === category);
+      const match = terms.every((t) => haystack.includes(t)) && (!category || card.dataset.category === category)
+        && (!kind || card.dataset.kind === kind);
       card.hidden = !match;
       if (match) visible++;
     });
@@ -53,6 +64,11 @@ const posts = await getPosts();
   chips.forEach((chip) => chip.addEventListener("click", () => {
     category = chip.dataset.filter ?? "";
     chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+    apply();
+  }));
+  kindChips.forEach((chip) => chip.addEventListener("click", () => {
+    kind = chip.dataset.kindFilter ?? "";
+    kindChips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
     apply();
   }));
   if (location.hash === "#search") input?.focus();

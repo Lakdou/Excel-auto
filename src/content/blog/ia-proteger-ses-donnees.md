@@ -3,6 +3,7 @@ title: "Assistants IA : 7 réflexes pour protéger vos données personnelles"
 description: "Ce qu'il ne faut jamais confier à un chatbot, les réglages à vérifier, les liens de partage, les extensions et vos droits RGPD : les bons réflexes pour utiliser l'IA sans exposer votre vie privée."
 pubDate: 2026-11-28T14:50:00Z
 category: ia
+kind: guide
 icon: neural
 tags: ["IA", "Vie privée", "Guide"]
 ---

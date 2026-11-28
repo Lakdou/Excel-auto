@@ -3,6 +3,7 @@ title: "GTA VI accusé de faire griller des consoles : ce qu'on sait vraiment"
 description: "Des PS5 et des Xbox Series en panne depuis la sortie de GTA VI ? Les témoignages se multiplient, mais reposent surtout sur un seul réparateur. Le point sur les faits, les hypothèses, et comment protéger sa console."
 pubDate: 2026-11-28T20:50:00Z
 category: gaming
+kind: actu
 icon: gamepad
 tags: ["Gaming", "GTA VI", "Consoles"]
 ---

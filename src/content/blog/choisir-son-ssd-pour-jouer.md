@@ -3,6 +3,7 @@ title: "SSD pour jouer : NVMe ou SATA, PCIe 4.0 ou 5.0 ?"
 description: "Débits, compatibilité PS5, cache, dissipateur : comment choisir un SSD pour le jeu sans payer pour des performances que vous ne verrez jamais."
 pubDate: 2026-11-27T23:11:00Z
 category: hardware
+kind: guide
 icon: tower
 tags: ["Hardware", "SSD", "Guide"]
 ---

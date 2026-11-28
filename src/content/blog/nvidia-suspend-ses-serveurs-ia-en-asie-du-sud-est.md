@@ -3,6 +3,7 @@ title: "Puces d'IA : Nvidia suspend ses serveurs vers quatre pays d'Asie du Sud-
 description: "Après une nouvelle règle américaine visant l'accès de la Chine à la puissance de calcul, Nvidia aurait demandé à ses partenaires de cesser les livraisons de serveurs IA vers la Malaisie, Singapour, la Thaïlande et l'Indonésie."
 pubDate: 2026-11-28T13:50:00Z
 category: ia
+kind: actu
 icon: neural
 tags: ["IA", "Nvidia", "Géopolitique"]
 ---

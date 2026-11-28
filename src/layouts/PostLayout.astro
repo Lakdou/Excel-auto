@@ -4,7 +4,7 @@ import BaseLayout from "./BaseLayout.astro";
 import Cover from "../components/Cover.astro";
 import CategoryBadge from "../components/CategoryBadge.astro";
 import PostCard from "../components/PostCard.astro";
-import { CATEGORIES, SITE } from "../config";
+import { CATEGORIES, KINDS, SITE } from "../config";
 import type { Post } from "../utils/posts";
 import { formatDate, readingTime, slugify, url } from "../utils/posts";
 
@@ -15,18 +15,22 @@ interface Props {
 }
 
 const { post, headings, related } = Astro.props;
-const { title, description, pubDate, updatedDate, tags, category } = post.data;
+const { title, description, pubDate, updatedDate, tags, category, kind } = post.data;
 const cat = CATEGORIES[category];
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 <BaseLayout title={title} description={description} type="article" publishedTime={pubDate} tags={tags}>
+  <div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
   <header class="post-hero container">
     <nav class="crumbs" aria-label="Fil d'Ariane">
       <a href={url("/")}>Accueil</a><span aria-hidden="true">›</span>
       <a href={url(`/categorie/${category}/`)}>{cat.label}</a>
     </nav>
-    <CategoryBadge category={category} />
+    <div class="card-labels">
+      <CategoryBadge category={category} />
+      <span class={`kind kind--${kind}`}>{KINDS[kind].label}</span>
+    </div>
     <h1>{title}</h1>
     <p class="lead">{description}</p>
     <div class="byline">
@@ -91,6 +95,24 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 </BaseLayout>
 
 <script>
+  // Barre de progression de lecture : se remplit du début à la fin du texte de l'article.
+  const bar = document.querySelector<HTMLElement>("[data-read-progress]");
+  const prose = document.querySelector<HTMLElement>(".prose");
+  if (bar && prose) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const rect = prose.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const ratio = total > 0 ? -rect.top / total : rect.top < 0 ? 1 : 0;
+      bar.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
+    };
+    const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    update();
+  }
+
   // Surligne dans le sommaire la section en cours de lecture.
   const links = new Map<string, HTMLAnchorElement>();
   document.querySelectorAll<HTMLAnchorElement>(".toc a").forEach((a) => links.set(decodeURIComponent(a.hash.slice(1)), a));

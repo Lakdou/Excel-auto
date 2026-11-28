@@ -3,6 +3,7 @@ title: "JSON expliqué simplement : lire et écrire des données en Python"
 description: "Le format JSON est partout : API, fichiers de configuration, sauvegardes de jeux. Sa syntaxe, ses pièges (virgules, guillemets, accents) et comment le lire et l'écrire en quelques lignes de Python."
 pubDate: 2026-11-28T17:50:00Z
 category: dev
+kind: guide
 icon: code
 tags: ["Python", "JSON", "Guide"]
 ---

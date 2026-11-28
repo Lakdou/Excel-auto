@@ -3,6 +3,7 @@ title: "Docker expliqué simplement : lancer une application en une commande"
 description: "Image, conteneur, Dockerfile, Compose : les notions essentielles de Docker et les commandes pour empaqueter une application qui marche partout."
 pubDate: 2026-11-27T23:13:00Z
 category: dev
+kind: guide
 icon: code
 tags: ["Docker", "DevOps", "Guide"]
 ---

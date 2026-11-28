@@ -3,6 +3,7 @@ title: "GTA VI sur PC : GitHub vante un outil de portage, puis supprime son mess
 description: "Un compte officiel de GitHub a salué un outil qui fait tourner des jeux PS5 sur PC, en évoquant GTA VI, avant d'effacer son message. En parallèle, des milliers de portages non officiels ont été retirés à la demande de Take-Two."
 pubDate: 2026-11-28T12:50:00Z
 category: gaming
+kind: actu
 icon: gamepad
 tags: ["Gaming", "GTA VI", "PC"]
 ---

@@ -3,6 +3,7 @@ title: "Réglages graphiques expliqués : DLSS, FSR, ray tracing, que faut-il ac
 description: "Mise à l'échelle, génération d'images, ray tracing, textures, ombres : ce que font vraiment les options graphiques des jeux PC, et lesquelles sacrifier en premier pour gagner des images par seconde."
 pubDate: 2026-11-28T01:50:00Z
 category: gaming
+kind: guide
 icon: gamepad
 tags: ["Gaming", "Réglages", "Guide"]
 ---

@@ -3,6 +3,7 @@ title: "Saccades en jeu : comprendre le frametime et corriger les à-coups"
 description: "Un jeu peut afficher 100 images par seconde et pourtant saccader. Frametime, 1 % low, compilation des shaders, mémoire vidéo saturée : d'où viennent les à-coups, et comment les réduire."
 pubDate: 2026-11-28T16:50:00Z
 category: gaming
+kind: guide
 icon: gamepad
 tags: ["Gaming", "Performances", "Guide"]
 ---

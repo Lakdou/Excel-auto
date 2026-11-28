@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { CATEGORY_KEYS, ICONS } from "./config";
+import { CATEGORY_KEYS, ICONS, KIND_KEYS } from "./config";
 
 /**
  * Articles : un fichier Markdown par article dans src/content/blog/.
@@ -15,6 +15,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     category: z.enum(CATEGORY_KEYS),
+    kind: z.enum(KIND_KEYS).default("guide"), // « actu » (actualité) ou « guide » (guide pratique)
     icon: z.enum(ICONS).optional(), // pictogramme de l'illustration (par défaut : celui de la rubrique)
     tags: z.array(z.string().min(1)).default([]),
     featured: z.boolean().default(false),

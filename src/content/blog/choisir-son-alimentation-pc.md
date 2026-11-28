@@ -3,6 +3,7 @@ title: "Alimentation PC : watts, 80 PLUS, ATX 3.1, comment bien la choisir ?"
 description: "Combien de watts prévoir, que signifient les certifications 80 PLUS, pourquoi l'ATX 3.1 et le connecteur 12V-2x6 comptent pour les cartes graphiques récentes, et l'erreur de câblage à ne jamais faire."
 pubDate: 2026-11-28T15:50:00Z
 category: hardware
+kind: guide
 icon: tower
 tags: ["Hardware", "Alimentation", "Guide"]
 ---

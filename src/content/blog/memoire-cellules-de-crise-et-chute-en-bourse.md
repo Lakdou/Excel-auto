@@ -3,6 +3,7 @@ title: "Mémoire : les industriels en cellule de crise, la Bourse s'inquiète d�
 description: "Puces achetées à l'unité, prix multipliés par dix, mais actions Samsung et SK hynix en chute de 10 % : le paradoxe d'une pénurie de mémoire qui s'aggrave."
 pubDate: 2026-11-27T23:00:00Z
 category: hardware
+kind: actu
 icon: ram
 tags: ["Pénurie de RAM", "Bourse", "Hardware"]
 ---

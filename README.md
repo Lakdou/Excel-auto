@@ -5,8 +5,9 @@ Markdown ; le site est généré en pages statiques et publié gratuitement sur 
 
 **Ce qui est inclus** : un style magazine esport, sombre par défaut (noir et rouge, formes anguleuses, titres en
 capitales ; article à la une, « À lire aussi », grille d'articles, quatre rubriques : Gaming, Hardware, IA, Dev),
-une illustration de couverture générée pour chaque article (effet « glitch », couleur de la rubrique), recherche
-instantanée et filtres par rubrique, pages par rubrique et par tag, sommaire qui suit la lecture, temps de lecture,
+une illustration de couverture générée pour chaque article (effet « glitch », couleur de la rubrique), bandeau
+défilant des dernières publications, badges « Actu » / « Guide », recherche instantanée depuis n'importe quelle page
+(Ctrl+K ou « / »), filtres par rubrique et par type, barre de progression de lecture, bouton « retour en haut », pages par rubrique et par tag, sommaire qui suit la lecture, temps de lecture,
 code coloré avec bouton « Copier », bouton « Copier le lien », articles similaires, thème clair disponible (choix
 mémorisé), flux RSS, sitemap, `robots.txt`, aperçus pour les réseaux sociaux, page 404, mobile.
 
@@ -28,6 +29,7 @@ title: "Mon article"
 description: "Une ou deux phrases qui donnent envie de lire (20 à 300 caractères)."
 pubDate: 2026-12-01
 category: dev      # gaming, hardware, ia ou dev
+kind: guide        # actu (actualité) ou guide (guide pratique) ; guide par défaut
 tags: ["Python", "IA"]
 icon: code         # facultatif : gamepad, ram, neural, code, branch, sheet, rocket, tower
 featured: true     # facultatif : à la une sur l'accueil

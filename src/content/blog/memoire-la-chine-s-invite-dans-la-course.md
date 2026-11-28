@@ -3,6 +3,7 @@ title: "Mémoire : Huawei et YMTC, la Chine s'invite dans la course"
 description: "Samsung et SK hynix auraient signé des licences avec le chinois YMTC pour leurs futures puces de stockage, et Huawei annonce une mémoire HBM deux fois plus large que la norme. Ce qu'il faut en retenir."
 pubDate: 2026-11-28T09:50:00Z
 category: hardware
+kind: actu
 icon: ram
 tags: ["Pénurie de RAM", "HBM", "SSD"]
 ---

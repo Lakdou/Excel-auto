@@ -3,6 +3,7 @@ title: "Écran gamer : Hz, temps de réponse, dalle, comment bien choisir ?"
 description: "Fréquence de rafraîchissement, temps de réponse, IPS, VA ou OLED, FreeSync et G-Sync, définition et connectique : les critères qui comptent vraiment pour choisir un écran de jeu, et les pièges du marketing."
 pubDate: 2026-11-28T04:50:00Z
 category: gaming
+kind: guide
 icon: gamepad
 tags: ["Gaming", "Écran", "Guide"]
 ---

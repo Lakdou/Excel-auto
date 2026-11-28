@@ -1,0 +1,128 @@
+---
+import { url } from "../utils/posts";
+---
+
+<dialog class="search-dialog" aria-labelledby="search-dialog-title" data-search-dialog data-index={url("/search.json")}>
+  <div class="search-dialog__box">
+    <h2 id="search-dialog-title" class="visually-hidden">Rechercher un article</h2>
+    <div class="search-dialog__field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input
+        type="search" placeholder="Titre, sujet, tag…" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="true" aria-controls="search-dialog-results" aria-autocomplete="list"
+        aria-label="Rechercher un article" data-search-input
+      />
+      <kbd>Échap</kbd>
+    </div>
+    <ul id="search-dialog-results" class="search-dialog__results" role="listbox" aria-label="Résultats" data-search-results></ul>
+    <p class="search-dialog__status" role="status" data-search-status></p>
+    <p class="search-dialog__hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> naviguer <kbd>Entrée</kbd> ouvrir <kbd>Ctrl</kbd><kbd>K</kbd> rechercher partout</p>
+  </div>
+</dialog>
+
+<script>
+  type Item = { title: string; description: string; url: string; date: string; category: string; accent: string; kind: string; tags: string[] };
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-search-dialog]");
+  const input = dialog?.querySelector<HTMLInputElement>("[data-search-input]");
+  const list = dialog?.querySelector<HTMLUListElement>("[data-search-results]");
+  const status = dialog?.querySelector<HTMLElement>("[data-search-status]");
+
+  if (dialog && input && list && status) {
+    const normalize = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    let items: (Item & { haystack: string })[] | null = null;
+    let results: Item[] = [];
+    let active = 0;
+
+    async function load() {
+      if (items) return;
+      try {
+        const response = await fetch(dialog!.dataset.index!);
+        const data: Item[] = await response.json();
+        items = data.map((item) => ({ ...item, haystack: normalize(`${item.title} ${item.description} ${item.tags.join(" ")} ${item.category} ${item.kind}`) }));
+      } catch {
+        items = [];
+        status!.textContent = "La recherche est indisponible pour le moment.";
+      }
+    }
+
+    function render() {
+      list!.replaceChildren(...results.map((item, i) => {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option");
+        li.id = `search-option-${i}`;
+        li.setAttribute("aria-selected", String(i === active));
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.style.setProperty("--cat", item.accent);
+        a.tabIndex = -1;
+        const meta = document.createElement("span");
+        meta.className = "search-dialog__meta";
+        meta.textContent = `${item.category} · ${item.kind} · ${item.date}`;
+        const title = document.createElement("span");
+        title.className = "search-dialog__title";
+        title.textContent = item.title;
+        a.append(meta, title);
+        li.append(a);
+        li.addEventListener("mousemove", () => { if (active !== i) { active = i; highlight(); } });
+        return li;
+      }));
+      input!.setAttribute("aria-activedescendant", results.length ? `search-option-${active}` : "");
+    }
+
+    function highlight() {
+      list!.querySelectorAll("li").forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
+      input!.setAttribute("aria-activedescendant", results.length ? `search-option-${active}` : "");
+      list!.children[active]?.scrollIntoView({ block: "nearest" });
+    }
+
+    function search() {
+      if (!items) return;
+      const terms = normalize(input!.value).split(/\s+/).filter(Boolean);
+      results = (terms.length ? items.filter((item) => terms.every((t) => item.haystack.includes(t))) : items).slice(0, 8);
+      active = 0;
+      render();
+      if (!items.length) return;
+      status!.textContent = terms.length
+        ? results.length ? `${results.length} résultat${results.length > 1 ? "s" : ""}` : "Aucun article ne correspond."
+        : "Derniers articles";
+    }
+
+    async function open() {
+      if (!dialog!.open) dialog!.showModal();
+      input!.select();
+      await load();
+      search();
+    }
+
+    input.addEventListener("input", search);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (!results.length) return;
+        active = (active + (event.key === "ArrowDown" ? 1 : results.length - 1)) % results.length;
+        highlight();
+      } else if (event.key === "Enter" && results[active]) {
+        event.preventDefault();
+        location.href = results[active].url;
+      }
+    });
+    // Un clic en dehors de la boîte ferme la recherche.
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+
+    document.querySelectorAll<HTMLElement>("[data-search-open]").forEach((trigger) => {
+      trigger.addEventListener("click", (event) => { event.preventDefault(); open(); });
+    });
+    document.addEventListener("keydown", (event) => {
+      const target = event.target as HTMLElement;
+      const typing = target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
+      if ((event.key === "k" || event.key === "K") && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        open();
+      } else if (event.key === "/" && !typing && !dialog.open) {
+        event.preventDefault();
+        open();
+      }
+    });
+  }
+</script>

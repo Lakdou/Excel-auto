@@ -3,6 +3,7 @@ title: "Cloud gaming : jouer sans console ni PC puissant, comment ça marche ?"
 description: "Le jeu en streaming évite d'acheter du matériel devenu hors de prix. Connexion nécessaire, latence, services, limites : ce qu'il faut savoir avant de se lancer."
 pubDate: 2026-11-27T23:50:00Z
 category: gaming
+kind: guide
 icon: gamepad
 tags: ["Gaming", "Cloud gaming", "Guide"]
 ---

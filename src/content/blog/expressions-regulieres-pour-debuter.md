@@ -3,6 +3,7 @@ title: "Expressions régulières : le guide pour débuter (avec Python)"
 description: "Trouver des dates, des numéros ou des adresses e-mail dans un texte, valider un format, remplacer en masse : les bases des expressions régulières, avec des exemples Python testés et les pièges à éviter."
 pubDate: 2026-11-28T21:50:00Z
 category: dev
+kind: guide
 icon: code
 tags: ["Python", "Regex", "Guide"]
 ---

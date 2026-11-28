@@ -3,6 +3,7 @@ title: "Bien rédiger un prompt : la méthode pour obtenir de meilleures répons
 description: "Contexte, objectif, format, exemples, relances : une méthode simple en cinq étapes pour écrire des demandes claires à un assistant IA, avec des exemples avant et après."
 pubDate: 2026-11-28T05:50:00Z
 category: ia
+kind: guide
 icon: neural
 tags: ["IA", "Prompt", "Guide"]
 ---

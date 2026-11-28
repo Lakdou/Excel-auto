@@ -3,6 +3,7 @@ title: "Votre SSD s'use-t-il trop vite ? Comment vérifier sa santé"
 description: "Un bug des pilotes NVIDIA a fait écrire des gigaoctets par heure sur des SSD au repos. L'occasion d'apprendre à lire l'usure de son SSD (TBW, SMART) et à repérer un logiciel qui écrit trop."
 pubDate: 2026-11-28T06:50:00Z
 category: hardware
+kind: guide
 icon: ram
 tags: ["SSD", "NVIDIA", "Guide"]
 ---

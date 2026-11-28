@@ -49,3 +49,11 @@ export const CATEGORY_KEYS = Object.keys(CATEGORIES) as [CategoryKey, ...Categor
 /** Pictogrammes disponibles pour les illustrations (champ facultatif « icon » d'un article). */
 export const ICONS = ["gamepad", "ram", "neural", "code", "branch", "sheet", "rocket", "tower"] as const;
 export type IconKey = (typeof ICONS)[number];
+
+/** Types de contenu (champ « kind » de l'en-tête) : une actualité datée ou un guide pratique intemporel. */
+export const KINDS = {
+  actu: { label: "Actu", plural: "Actus" },
+  guide: { label: "Guide", plural: "Guides" },
+} as const;
+export type KindKey = keyof typeof KINDS;
+export const KIND_KEYS = Object.keys(KINDS) as [KindKey, ...KindKey[]];

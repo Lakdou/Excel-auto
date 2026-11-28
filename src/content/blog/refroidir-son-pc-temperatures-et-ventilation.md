@@ -3,6 +3,7 @@ title: "Refroidir son PC : températures, ventilation et pâte thermique"
 description: "Quelles températures sont normales, comment organiser la circulation d'air, ventirad ou watercooling AIO, quand changer la pâte thermique : le guide pour garder un PC frais, silencieux et performant."
 pubDate: 2026-11-28T19:50:00Z
 category: hardware
+kind: guide
 icon: tower
 tags: ["Hardware", "Refroidissement", "Guide"]
 ---

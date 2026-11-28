@@ -3,6 +3,7 @@ title: "Image générée par IA : comment la reconnaître ?"
 description: "Indices visuels, métadonnées Content Credentials, recherche d'image inversée et vérification de la source : la méthode pour repérer une image créée par l'IA, et les limites des détecteurs automatiques."
 pubDate: 2026-11-28T18:50:00Z
 category: ia
+kind: guide
 icon: neural
 tags: ["IA", "Désinformation", "Guide"]
 ---

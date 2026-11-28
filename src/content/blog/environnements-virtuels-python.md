@@ -3,6 +3,7 @@ title: "Python : les environnements virtuels expliqués (venv, pip, requirements
 description: "Pourquoi isoler chaque projet Python, comment créer et activer un environnement virtuel sous Windows, macOS et Linux, et comment partager ses dépendances avec requirements.txt."
 pubDate: 2026-11-28T07:50:00Z
 category: dev
+kind: guide
 icon: code
 tags: ["Python", "Guide", "Outils"]
 ---

@@ -3,6 +3,7 @@ title: "Manette sur PC : connecter une manette Xbox, PlayStation ou Switch"
 description: "Câble ou Bluetooth, appairage, Steam Input, mises à jour et zone morte : comment connecter et bien régler une manette Xbox, DualSense ou Switch Pro sur un PC Windows."
 pubDate: 2026-11-28T08:50:00Z
 category: gaming
+kind: guide
 icon: gamepad
 tags: ["Gaming", "Manette", "Guide"]
 ---

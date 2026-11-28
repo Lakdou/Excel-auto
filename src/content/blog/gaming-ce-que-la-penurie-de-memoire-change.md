@@ -4,6 +4,7 @@ description: "Consoles plus chères, ruptures de stock après GTA VI, cartes gra
 pubDate: 2026-11-27T10:00:00Z
 updatedDate: 2026-11-27T23:50:00Z
 category: gaming
+kind: actu
 tags: ["Gaming", "Pénurie de RAM", "Consoles"]
 ---
 

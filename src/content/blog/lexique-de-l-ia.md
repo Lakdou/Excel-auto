@@ -3,6 +3,7 @@ title: "LLM, tokens, RAG, agents : le lexique de l'IA pour tout comprendre"
 description: "Modèle de langage, paramètres, contexte, hallucination, RAG, agent, inférence : les mots de l'intelligence artificielle expliqués simplement, avec des exemples concrets."
 pubDate: 2026-11-28T02:50:00Z
 category: ia
+kind: guide
 icon: neural
 tags: ["IA", "LLM", "Guide"]
 ---

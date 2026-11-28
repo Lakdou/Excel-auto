@@ -3,6 +3,7 @@ title: "SAP piraté via des jetons GitHub volés : les leçons pour les dévelop
 description: "Selon Der Spiegel, des pirates ont utilisé des jetons d'accès d'employés de SAP pour copier et modifier du code sur GitHub. SAP confirme un incident de sécurité. Ce qu'on sait, et comment protéger ses propres jetons."
 pubDate: 2026-11-28T22:50:00Z
 category: dev
+kind: actu
 icon: branch
 tags: ["Sécurité", "GitHub", "Dev"]
 ---
