@@ -3,8 +3,8 @@
 Un blog rapide et sans serveur, construit avec [Astro](https://astro.build). Chaque article est un simple fichier
 Markdown ; le site est généré en pages statiques et publié gratuitement sur GitHub Pages.
 
-**Ce qui est inclus** : un style magazine esport, sombre par défaut (noir et rouge, formes anguleuses, titres en
-capitales ; article à la une, « À lire aussi », grille d'articles, quatre rubriques : Gaming, Hardware, IA, Dev),
+**Ce qui est inclus** : un style magazine esport, sombre par défaut (noir et rouge, formes anguleuses, titres lisibles en
+minuscules, texte d'article aéré ; article à la une, « À lire aussi », grille d'articles, quatre rubriques : Gaming, Hardware, IA, Dev),
 une illustration de couverture générée pour chaque article (effet « glitch », couleur de la rubrique), bandeau
 défilant des dernières publications, badges « Actu » / « Guide », recherche instantanée depuis n'importe quelle page
 (Ctrl+K ou « / »), filtres par rubrique et par type, barre de progression de lecture, bouton « retour en haut », pages par rubrique et par tag, sommaire qui suit la lecture, temps de lecture,
